@@ -12,7 +12,7 @@ models:
         description: Posting title as scraped; blank on the scraper's error rows.
       - name: company_name
         description: Employer name as scraped.
-      - name: job_location
+      - name: job_locationdbt
         description: Posting location as scraped.
       - name: job_via
         description: Posting platform as scraped ('via LinkedIn' — the prefix is the scraper's artifact).
@@ -51,3 +51,19 @@ models:
       - name: postings
         description: Postings counted for the location.
 
+
+  - name: monthly_summary
+    description: Monthly summary of job postings; one row per month.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: Year and month of the summary.
+      - name: total_postings
+        description: All postings that month (summed from jobs_per_month).
+      - name: remote_postings
+        description: Postings flagged remote that month.
+      - name: pct_remote
+        description: Share of the month's postings flagged remote, percent.
