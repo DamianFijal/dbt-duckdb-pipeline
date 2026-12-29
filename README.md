@@ -10,3 +10,4 @@ A public dbt + DuckDB pipeline over 692k ral job postings, rebuilt and republish
 
 > **v1 of this pipeline** - everything free and local-friendly: DuckDB as the warehouse, GitHub Actions as the scheduler. [v2](../project_2/) rebuilds it production grade on Databricks.
 
+[Live docs site] ( https://damianfijal.github.io/dbt-duckdb-pipeline/ 0
